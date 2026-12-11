@@ -4,7 +4,9 @@ name: blackpearl-formula-ai
 
 services:
   db:
-    image: timescale/timescaledb-ha:pg16
+    build:
+      context: ./database
+      dockerfile: Dockerfile
     container_name: blackpearl-timescaledb
     restart: unless-stopped
     environment:
@@ -16,7 +18,7 @@ services:
       TELEMETRY_RO_USER: ${TELEMETRY_RO_USER:-formula_ai_telemetry_ro}
       TELEMETRY_RO_PASSWORD: ${TELEMETRY_RO_PASSWORD:?TELEMETRY_RO_PASSWORD is required}
     volumes:
-      - blackpearl_pgdata:/home/postgres/pgdata/data
+      - blackpearl_pgdata:/var/lib/postgresql/data
       - ./database/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-blackpearl_admin} -d ${POSTGRES_DB:-blackpearl_db}"]
