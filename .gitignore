@@ -1,0 +1,21 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Builds
+frontend/dist/
+backend/dist/
+
+# Local uploads & temp files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
