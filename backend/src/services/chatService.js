@@ -5,7 +5,10 @@ import { retrieveTechnicalKnowledge } from "../rag/retriever.js";
 import { TELEMETRY_OPENAI_TOOLS } from "../tools/telemetryTools.js";
 import { executeTelemetryTool } from "../tools/toolExecutor.js";
 
-const openai = new OpenAI({ apiKey: env.OPENAI_API_KEY });
+const openai = new OpenAI({
+  apiKey: env.OPENAI_API_KEY,
+  baseURL: env.OPENAI_BASE_URL,
+});
 
 function buildSystemPrompt(retrievedContext) {
   return `You are **BlackPearl Formula AI Assistant**, the specialized Formula Student engineering assistant for Team BlackPearl.

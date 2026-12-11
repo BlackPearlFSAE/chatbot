@@ -1,7 +1,10 @@
 import OpenAI from "openai";
 import { env } from "../config/env.js";
 
-const openai = new OpenAI({ apiKey: env.OPENAI_API_KEY });
+const openai = new OpenAI({
+  apiKey: env.OPENAI_API_KEY,
+  baseURL: env.OPENAI_BASE_URL,
+});
 
 /**
  * Generates vector embeddings using OpenAI Embeddings API in batches.
@@ -23,6 +26,7 @@ export async function generateEmbeddings(texts) {
     const response = await openai.embeddings.create({
       model: env.OPENAI_EMBEDDING_MODEL,
       input: batch,
+      dimensions: 1536,
     });
 
     const sorted = response.data.sort((a, b) => a.index - b.index);
