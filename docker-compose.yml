@@ -3,12 +3,6 @@ version: "3.9"
 name: blackpearl-formula-ai
 
 services:
-  # ----------------------------------------------------------------------------
-  # 1. Database: TimescaleDB + pgvector (High-Availability image includes both)
-  # Note: If you already run an existing TimescaleDB instance on your Linux VM,
-  # run database/init/*.sql on your existing DB and point DATABASE_URL &
-  # TELEMETRY_READONLY_DATABASE_URL in .env to that instance instead.
-  # ----------------------------------------------------------------------------
   db:
     image: timescale/timescaledb-ha:pg16
     container_name: blackpearl-timescaledb
@@ -33,9 +27,6 @@ services:
     networks:
       - blackpearl_net
 
-  # ----------------------------------------------------------------------------
-  # 2. Backend: Node.js + Express API (RAG Engine, OpenAI Bridge, Safe Tools)
-  # ----------------------------------------------------------------------------
   backend:
     build:
       context: ./backend
@@ -76,16 +67,22 @@ services:
     networks:
       - blackpearl_net
 
-  # ----------------------------------------------------------------------------
-  # 3. Frontend + Reverse Proxy: React Vite Build served via Nginx
-  # ----------------------------------------------------------------------------
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: blackpearl-ai-frontend
     restart: unless-stopped
+    networks:
+      - blackpearl_net
+
+  proxy:
+    image: nginx:1.27-alpine
+    container_name: blackpearl-ai-proxy
+    restart: unless-stopped
     depends_on:
+      frontend:
+        condition: service_started
       backend:
         condition: service_healthy
     ports:
