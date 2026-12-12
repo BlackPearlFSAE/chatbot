@@ -1,4 +1,6 @@
-const API_BASE = "/api";
+const API_BASE = window.location.pathname.startsWith(import.meta.env.BASE_URL)
+  ? `${import.meta.env.BASE_URL}api`
+  : "/api";
 
 async function handleResponse(res) {
   const data = await res.json().catch(() => ({}));
